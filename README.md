@@ -62,6 +62,110 @@ cd backend
 python manage.py seed_demo_data
 ```
 
+
+## 🏗️ Architecture & Technologies
+
+The application uses a **Headless Full-Stack Architecture** where the backend and frontend are completely decoupled and communicate exclusively via JSON over REST APIs.
+
+### Backend (Django + DRF)
+* **Framework:** Python / Django 5.1 / Django REST Framework (DRF)
+* **Database:** SQLite (for development)
+* **Design Pattern:** Function-Based Views (FBVs) exclusively, avoiding Class-Based Views to keep logic explicit and straightforward.
+* **Authentication:** Token-based authentication (`rest_framework.authtoken`).
+* **Apps Structure:** Divided into modular domains (`users`, `expenses`, `mitigation`, `savings`).
+
+### Frontend (React + Vite)
+* **Framework:** React 18, bundled with Vite.
+* **Styling:** Tailwind CSS + custom UI components (inspired by shadcn/ui).
+* **State Management:** React Context (`AuthContext`) and local component state.
+* **Routing:** `react-router-dom` for client-side routing.
+* **Data Visualization:** `recharts` for responsive charts.
+* **Network:** `axios` with global interceptors to attach Auth tokens automatically.
+
+---
+
+## 📂 Project Structure
+
+```text
+anti gravity/
+├── backend/                         # Django REST API
+│   ├── manage.py
+│   ├── config/                      # Core Settings, Root URLs, WSGI, ASGI
+│   ├── core/                        # Global Utils, Enums (Categories), Custom Management Commands
+│   ├── users/                       # User Auth, Profiles, Registration API
+│   ├── expenses/                    # Expense Models, CRUD APIs, Dashboard Aggregations
+│   ├── mitigation/                  # Rule-based Expenditure Analysis & Saving Suggestions
+│   └── savings/                     # Savings Goals, Income targets, Investment Calculators
+│
+├── frontend/                        # React Single Page Application (SPA)
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   ├── index.html                   # Entry HTML file
+│   └── src/
+│       ├── main.jsx                 # React Entrypoint
+│       ├── App.jsx                  # React Router Definitions
+│       ├── components/
+│       │   ├── layout/              # Navbars, Sidebars, App Shell
+│       │   ├── ui/                  # Reusable components (Buttons, Cards, Modals)
+│       ├── context/                 # AuthContext
+│       ├── pages/                   # All 10 Application Pages (Dashboard, Savings, etc.)
+│       ├── services/                # Axios API services (authService, expenseService)
+│       └── utils/                   # Formatters for Currency & Dates
+│
+└── README.md
+```
+
+---
+
+## 🌟 Core Features
+
+1. **Dashboard (`/dashboard`)**: KPI summaries, budget utilization progress, category doughnut charts, and weekly spending bar charts.
+2. **Expense Tracking (`/expenses`)**: Full history with search, category filtering, and daily/weekly/monthly aggregation views.
+3. **Mitigation Engine (`/mitigation`)**: Analyzes Essential vs. Discretionary spending ratios to provide automated, actionable cost-cutting recommendations.
+4. **Savings & Goals (`/savings`)**: Real-time savings rate gauge (`Savings / Income`), interactive goal tracking, and potential savings boosts.
+5. **Investment Simulator (`/savings/investments`)**: Educational views on asset classes, combined with a compound interest growth chart and Rule of 72 doubling estimations.
+
+---
+
+## 🚀 Getting Started
+
+### 1. Start the Backend API
+The backend runs on port 8000 and serves the REST APIs.
+```powershell
+cd backend
+python manage.py runserver 8000
+```
+*API Base URL:* `http://127.0.0.1:8000/api/`
+
+### 2. Start the Frontend UI
+The frontend runs on port 5173 using Vite.
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+*Web App URL:* `http://localhost:5173/`
+
+---
+
+## 🧪 Testing & Seeding Data
+
+### Seed Demo Data
+To instantly populate the database with a test user (`demo@example.com` / `password123`) and realistic financial data:
+```powershell
+cd backend
+python manage.py seed_demo_data
+```
+
+### Run Unit Tests
+The backend contains a test suite covering views and models.
+```powershell
+cd backend
+python manage.py test
+```
+
+
 ---
 
 ## 🧪 Running Automated Tests
